@@ -225,7 +225,7 @@ if (scratchTextEl) {
   createRoot(scratchTextEl).render(
     <>
       <TextGenerateEffect
-        words="We are honored to welcome you to the Engagement Ceremony of"
+        words="We are honored to welcome you to the Khakeshifa Ceremony of"
         className="scratch-tge-line"
         duration={0.5}
         staggerDelay={0.1}
