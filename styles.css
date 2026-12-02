@@ -311,9 +311,8 @@ section { position: relative; }
 .details-names::before {
   content: '';
   position: absolute;
-  inset: -14px -16px;
-  background: url('assets/details-bg.jpg') center 45% / 100% auto no-repeat;
-  mix-blend-mode: multiply;
+  inset: -10px -18px;
+  background: url('assets/details-bg.png') center / 100% 100% no-repeat;
   pointer-events: none;
   z-index: -1;
 }
