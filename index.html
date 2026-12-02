@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Juzer &amp; Durriya</title>
+  <link rel="preload" as="image" href="assets/open-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./node_modules/lenis/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.gate,.scrollcue{display:none!important}.poster-img{opacity:1!important}</style></noscript>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "gsap": "./node_modules/gsap/index.js",
+        "gsap/ScrollTrigger": "./node_modules/gsap/ScrollTrigger.js"
+      }
+    }
+  </script>
+</head>
+<body class="locked">
+  <canvas id="webgl-layer" aria-hidden="true"></canvas>
+
+  <div class="gate" id="opening">
+    <div class="gate-stage">
+      <video
+        id="open-video"
+        class="gate-video"
+        src="assets/open.mp4"
+        poster="assets/open-poster.webp"
+        preload="auto"
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        controlslist="nodownload noplaybackrate nofullscreen"
+      ></video>
+      <button class="tap" id="open" type="button" aria-label="Tap to open"></button>
+    </div>
+  </div>
+
+  <main>
+    <section class="reveal-stage" id="names">
+      <div class="sticky">
+        <canvas id="video-canvas" class="full" aria-label="Curtain reveal animation"></canvas>
+        <img class="full poster-img" id="poster" src="assets/portrait.jpg" width="900" height="1170" decoding="async" alt="Saiyadna’s original photograph">
+        <div class="cue-wrap" id="cue-wrap"><button class="scrollcue" id="cue" type="button">Scroll to unzip ↓</button></div>
+        <button class="scrollcue" id="cue-next" type="button">Scroll to continue ↓</button>
+      </div>
+    </section>
+
+    <section class="screen invite-screen" id="journey">
+      <video
+        id="invite-video"
+        class="full invite-img"
+        src="assets/invite-bg.mp4"
+        poster="assets/invite.jpg"
+        preload="auto"
+        muted
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        controlslist="nodownload noplaybackrate nofullscreen"
+        aria-label="We’re getting engaged — Juzer &amp; Durriya"
+      ></video>
+      <div class="invite-engaged-heading">
+        <span>We are getting engaged</span>
+        <span class="invite-engaged-divider" aria-hidden="true"><i></i><b>&#9829;</b><i></i></span>
+      </div>
+      <div class="invite-names-overlay" id="invite-names-root" aria-label="Juzer &amp; Durriya"></div>
+    </section>
+
+    <section class="scratch">
+      <div class="scratch-text-overlay" id="scratch-text-root"></div>
+      <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+        <defs>
+          <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+            <path d="M0.5031,0.1834 C0.463,0.058 0.347,0 0.2627,0 C0.129,0 0,0.148 0,0.344 C0,0.579 0.197,0.81 0.5031,1 C0.78,0.819 1,0.571 1,0.332 C1,0.164 0.897,0 0.7255,0 C0.657,0 0.553,0.067 0.5031,0.1834 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="heart" id="heart">
+        <div class="heart-inner">
+          Save the date<br>
+          <strong class="heart-date">24th DECEMBER 2026</strong>
+        </div>
+        <canvas id="scratch" aria-label="Scratch to reveal engagement date"></canvas>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="memories">
+      <div id="swishy-gallery-root"></div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <small>WITH LOVE AND BLESSINGS</small>
+      <h1>Juzer &amp; Durriya</h1>
+      <p class="details-copy">We are honored to welcome you to our engagement celebration as we begin our journey together in faith and love.</p>
+      <h2 class="date-badge">24 December 2026</h2>
+      <p class="muhurat">Muhurat · 1:52 PM (IST)</p>
+      <div class="count" id="count"></div>
+      <p class="venue-tagline">THE PLACE WHERE 2 HEARTS ARE GETTING PERMANENTLY ATTACHED</p>
+      <div class="venue-map" data-lenis-prevent>
+        <iframe
+          title="Map of Monarch Compound, Anjeerwadi, Mazgaon, Mumbai"
+          src="https://maps.google.com/maps?q=Monarch+Compound,+Anjeerwadi,+Mazgaon,+Mumbai&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="venue-caption">Monarch Compound, Anjeerwadi, Mazgaon</p>
+      <div class="ornament ornament-sm" aria-hidden="true"><span></span></div>
+      <p>With love,<br>the Jawadwala and Rampurawala families</p>
+      <button class="action" id="replay" type="button">Replay invitation</button>
+    </section>
+  </main>
+
+  <script src="./node_modules/lenis/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/animations.js"></script>
+  <script src="js/gallery-bundle.js" defer></script>
+</body>
+</html>

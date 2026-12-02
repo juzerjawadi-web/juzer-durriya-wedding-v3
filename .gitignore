@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+New pic/
+*.mp4
+!assets/**/*.mp4
+!assets/*.mp4
