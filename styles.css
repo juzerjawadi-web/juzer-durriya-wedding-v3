@@ -368,7 +368,6 @@ section { position: relative; }
 .closing-newspaper {
   padding: 28px 18px 54px;
   background: linear-gradient(180deg, #fff8eb 0%, #faefd9 100%);
-  contain: layout style;
 }
 
 .newspaper-frame {

@@ -265,17 +265,32 @@ if (calendarEl) {
   );
 }
 
-const newspaperEl = document.getElementById('newspaper-root');
-if (newspaperEl) {
-  createRoot(newspaperEl).render(
+function NewspaperPlayer() {
+  const [frame, setFrame] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setFrame((f) => (f + 6) % 300);
+    }, 180);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
     <MlDynamicNewspaperKeywordHighlight
       keyword="I LOVE YOU JAAN"
       fontSize={44}
+      framesPerCut={6}
       backgroundColor="#faefd9"
       textColor="#363222"
       highlightColor="#e6c87a"
       fit="contain"
+      frame={frame}
       style={{ width: '100%' }}
     />
   );
+}
+
+const newspaperEl = document.getElementById('newspaper-root');
+if (newspaperEl) {
+  createRoot(newspaperEl).render(<NewspaperPlayer />);
 }
