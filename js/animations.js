@@ -170,6 +170,7 @@ function initVideoOpeningGate(lenis, sceneApi, videoScrub, cue, cueNext) {
 function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
   const poster = $('poster');
   const videoCanvas = $('video-canvas');
+  const curtainBlessing = $('curtain-blessing');
   let posterCelebrated = false;
 
   gsap.to(sceneApi.scrollState, {
@@ -197,6 +198,7 @@ function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
 
   revealTl
     .to(cueWrap, { autoAlpha: 0, duration: 0.12, ease: 'none' }, 0)
+    .to(curtainBlessing, { autoAlpha: 0, y: -12, duration: 0.18, ease: 'power2.out' }, 0)
     .to(
       videoScrub.state,
       { frame: FRAME_COUNT - 1, duration: 0.72, ease: 'none', onUpdate: videoScrub.render },
@@ -265,7 +267,7 @@ function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
     reset() {
       posterCelebrated = false;
       revealTl.progress(0);
-      gsap.set([poster, cueWrap, videoCanvas], { clearProps: 'all' });
+      gsap.set([poster, cueWrap, videoCanvas, curtainBlessing], { clearProps: 'all' });
       gsap.set(poster, { autoAlpha: 0 });
     },
   };
