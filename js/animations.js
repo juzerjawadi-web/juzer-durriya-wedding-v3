@@ -306,6 +306,23 @@ const choreography = initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNe
 const scratch = initScratchCard($('scratch'), sceneApi);
 initCountdown($('count'));
 
+const bgm = $('bgm');
+if (bgm) {
+  bgm.loop = true;
+  const startBgm = () => {
+    if (!bgm.paused) return;
+    bgm.play().then(() => {
+      window.removeEventListener('pointerdown', startBgm);
+      window.removeEventListener('click', startBgm);
+      window.removeEventListener('keydown', startBgm);
+    }).catch(() => {});
+  };
+  startBgm();
+  window.addEventListener('pointerdown', startBgm, { passive: true });
+  window.addEventListener('click', startBgm, { passive: true });
+  window.addEventListener('keydown', startBgm, { passive: true });
+}
+
 $('replay').addEventListener('click', () => {
   lenis.scrollTo(0, {
     duration: 1.1,

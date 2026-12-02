@@ -3,6 +3,7 @@ dist/
 .vercel/
 New pic/
 *.mp4
+*.mpeg
 !assets/**/*.mp4
 !assets/*.mp4
 
