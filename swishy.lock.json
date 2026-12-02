@@ -23,6 +23,52 @@
         "lib/swishy-motion/shader-chunks/shape.ts",
         "lib/swishy-motion/shader-chunks/types.ts"
       ]
+    },
+    "january": {
+      "hash": "f1c769b9a7061c157ea450a0745ec32d727a4ff6d48b7af92fad5dd3f258ab81",
+      "files": [
+        "components/swishy/january.scene.d.ts",
+        "components/swishy/january.scene.js",
+        "components/swishy/january.tsx",
+        "lib/swishy-motion/gpu.ts",
+        "lib/swishy-motion/index.tsx",
+        "lib/swishy-motion/kit.ts",
+        "lib/swishy-motion/LICENSE.md",
+        "lib/swishy-motion/maths.ts",
+        "lib/swishy-motion/shader-chunks/blur.ts",
+        "lib/swishy-motion/shader-chunks/color.ts",
+        "lib/swishy-motion/shader-chunks/dither.ts",
+        "lib/swishy-motion/shader-chunks/glyph.ts",
+        "lib/swishy-motion/shader-chunks/hash.ts",
+        "lib/swishy-motion/shader-chunks/index.ts",
+        "lib/swishy-motion/shader-chunks/noise-chunks.ts",
+        "lib/swishy-motion/shader-chunks/optics.ts",
+        "lib/swishy-motion/shader-chunks/shape.ts",
+        "lib/swishy-motion/shader-chunks/types.ts"
+      ]
+    },
+    "ml-dynamic-newspaper-keyword-highlight": {
+      "hash": "a900f264b0b8b957ea635ad8a126737a287d93301c0c1257253274205501344e",
+      "files": [
+        "components/swishy/ml-dynamic-newspaper-keyword-highlight.scene.d.ts",
+        "components/swishy/ml-dynamic-newspaper-keyword-highlight.scene.js",
+        "components/swishy/ml-dynamic-newspaper-keyword-highlight.tsx",
+        "lib/swishy-motion/gpu.ts",
+        "lib/swishy-motion/index.tsx",
+        "lib/swishy-motion/kit.ts",
+        "lib/swishy-motion/LICENSE.md",
+        "lib/swishy-motion/maths.ts",
+        "lib/swishy-motion/shader-chunks/blur.ts",
+        "lib/swishy-motion/shader-chunks/color.ts",
+        "lib/swishy-motion/shader-chunks/dither.ts",
+        "lib/swishy-motion/shader-chunks/glyph.ts",
+        "lib/swishy-motion/shader-chunks/hash.ts",
+        "lib/swishy-motion/shader-chunks/index.ts",
+        "lib/swishy-motion/shader-chunks/noise-chunks.ts",
+        "lib/swishy-motion/shader-chunks/optics.ts",
+        "lib/swishy-motion/shader-chunks/shape.ts",
+        "lib/swishy-motion/shader-chunks/types.ts"
+      ]
     }
   },
   "files": {
@@ -43,6 +89,12 @@
     "lib/swishy-motion/shader-chunks/noise-chunks.ts": "70ba5b37bce3ebc7f8ea021d214b34b6147f34cc226326f5bcf813737a91572b",
     "lib/swishy-motion/shader-chunks/optics.ts": "a878e98ee8a84482f93b8ed5d2aabc574783a91ab3af2696fcde3dd95d2d368a",
     "lib/swishy-motion/shader-chunks/shape.ts": "4b2d213d6d4bb4477dd8506bf36e34572938b505c3e6e2daaabfe7a46bd076ff",
-    "lib/swishy-motion/shader-chunks/types.ts": "3e65a3ba1b521c13e37deac47596d6b01f21019a5f49ff6930a64e69ae830928"
+    "lib/swishy-motion/shader-chunks/types.ts": "3e65a3ba1b521c13e37deac47596d6b01f21019a5f49ff6930a64e69ae830928",
+    "components/swishy/january.scene.d.ts": "81c1136ec0bd66ae42e9f3d93a8f57d84c2db0c3350b1686a13096ccb56c2bf1",
+    "components/swishy/january.scene.js": "5a3d9e3415efb08a592fa26477ed50bfb11794fa79d57e8dab97fe18e685a37f",
+    "components/swishy/january.tsx": "752e6a5638245abf3d02c3add2b5bbda94522213a060ed914b61c870401aae38",
+    "components/swishy/ml-dynamic-newspaper-keyword-highlight.scene.d.ts": "1234dbde479dfe89768f5a08b279b9ae8f0fb1836245c687407d98f4d2e5172b",
+    "components/swishy/ml-dynamic-newspaper-keyword-highlight.scene.js": "166c0c215c6c2a6dafd3944275f810015fcebdc8cfb09d4de535f1b10e9cebc3",
+    "components/swishy/ml-dynamic-newspaper-keyword-highlight.tsx": "c7ddcfb780dbea6fa546ab75e322822262a3c94ea7bb661435a373711f879bf7"
   }
 }

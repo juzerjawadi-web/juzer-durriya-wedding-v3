@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { FolderGallery1 } from '../components/swishy/folder-gallery-1';
+import { January } from '../components/swishy/january';
+import { MlDynamicNewspaperKeywordHighlight } from '../components/swishy/ml-dynamic-newspaper-keyword-highlight';
 import { FlipFadeText } from '../components/ui/flip-fade-text';
 import { TextGenerateEffect } from '../components/ui/text-generate-effect';
 import { NEW_PIC_ITEMS } from './gallery-data.js';
@@ -241,5 +243,39 @@ if (scratchTextEl) {
         staggerDelay={0.1}
       />
     </>
+  );
+}
+
+const calendarEl = document.getElementById('december-calendar-root');
+if (calendarEl) {
+  createRoot(calendarEl).render(
+    <January
+      month="DECEMBER"
+      year="2026"
+      daysInMonth={31}
+      startDayIndex={2}
+      highlightDay={24}
+      backgroundColor="#faefd9"
+      textColor="#363222"
+      secondaryColor="#6b5e42"
+      accentColor="#39452d"
+      fit="contain"
+      style={{ width: '100%' }}
+    />
+  );
+}
+
+const newspaperEl = document.getElementById('newspaper-root');
+if (newspaperEl) {
+  createRoot(newspaperEl).render(
+    <MlDynamicNewspaperKeywordHighlight
+      keyword="I LOVE YOU JAAN"
+      fontSize={44}
+      backgroundColor="#faefd9"
+      textColor="#363222"
+      highlightColor="#e6c87a"
+      fit="contain"
+      style={{ width: '100%' }}
+    />
   );
 }

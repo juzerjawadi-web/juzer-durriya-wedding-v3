@@ -330,6 +330,55 @@ section { position: relative; }
   color: #39452d;
 }
 .muhurat { margin: 8px 0 0; color: #5b5038; font-size: 15px; letter-spacing: 0.04em; }
+
+.calendar-card {
+  width: min(100%, 300px);
+  margin: 18px auto 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 152, 96, 0.55);
+  box-shadow: 0 14px 36px rgba(55, 66, 40, 0.14);
+  background: #faefd9;
+}
+
+.gcal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 4px;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: 30px;
+  border: 1px solid rgba(182, 152, 96, 0.78);
+  background: #39452d;
+  color: #fff6e2;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(55, 66, 40, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gcal-btn:hover, .gcal-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(55, 66, 40, 0.32);
+}
+
+.closing-newspaper {
+  padding: 28px 18px 54px;
+  background: linear-gradient(180deg, #fff8eb 0%, #faefd9 100%);
+  contain: layout style;
+}
+
+.newspaper-frame {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 152, 96, 0.55);
+  box-shadow: 0 16px 40px rgba(55, 66, 40, 0.16);
+}
 p { line-height: 1.7; }
 
 .count { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; min-height: 76px; }
