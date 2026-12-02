@@ -83,7 +83,11 @@ function NewPicGallery() {
           loadFonts={false}
         />
       </div>
-      <p className="gallery-hint">Tap the folder to view all {items.length} photos &amp; videos</p>
+      <p className="gallery-hint">
+        {items.length === 1
+          ? 'Tap the folder to view our photo'
+          : `Tap the folder to view all ${items.length} photos & videos`}
+      </p>
 
       {drawerOpen && (
         <div
@@ -100,7 +104,9 @@ function NewPicGallery() {
             <div className="gallery-sheet-head">
               <div>
                 <strong>New pic</strong>
-                <span>{items.length} photos &amp; videos</span>
+                <span>
+                  {items.length === 1 ? '1 photo' : `${items.length} photos & videos`}
+                </span>
               </div>
               <button
                 type="button"
