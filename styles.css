@@ -366,17 +366,14 @@ section { position: relative; }
 }
 
 .closing-newspaper {
-  padding: 28px 18px 54px;
-  background: linear-gradient(180deg, #fff8eb 0%, #faefd9 100%);
+  padding: 0;
+  background: #faefd9;
 }
 
 .newspaper-frame {
-  width: min(100%, 560px);
-  margin: 0 auto;
-  border-radius: 18px;
+  width: 100%;
+  margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(182, 152, 96, 0.55);
-  box-shadow: 0 16px 40px rgba(55, 66, 40, 0.16);
 }
 p { line-height: 1.7; }
 
