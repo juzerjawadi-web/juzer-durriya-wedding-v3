@@ -9,7 +9,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 const LenisCtor = globalThis.Lenis;
 const $ = (id) => document.getElementById(id);
-const FRAME_COUNT = 119;
+const FRAME_COUNT = 101;
 
 /** Manage the HTML5 opening video gate, tap-to-open playback, and Lenis activation. */
 function initVideoOpeningGate(lenis, sceneApi, videoScrub, cue, cueNext) {
@@ -169,6 +169,7 @@ function initVideoOpeningGate(lenis, sceneApi, videoScrub, cue, cueNext) {
 /** Scrub the curtain video sequence with ScrollTrigger and reveal the fullscreen portrait. */
 function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
   const poster = $('poster');
+  const videoCanvas = $('video-canvas');
   let posterCelebrated = false;
 
   gsap.to(sceneApi.scrollState, {
@@ -205,9 +206,10 @@ function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
     .fromTo(
       poster,
       { autoAlpha: 0, scale: 1.04 },
-      { autoAlpha: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
-      0.66
+      { autoAlpha: 1, scale: 1, duration: 0.32, ease: 'power2.out' },
+      0.16
     )
+    .to(videoCanvas, { autoAlpha: 0, duration: 0.18, ease: 'power2.out' }, 0.6)
     .fromTo(
       cueNext,
       { autoAlpha: 0, y: 14, pointerEvents: 'none' },
@@ -263,7 +265,7 @@ function initScrollChoreography(sceneApi, videoScrub, cueWrap, cueNext) {
     reset() {
       posterCelebrated = false;
       revealTl.progress(0);
-      gsap.set([poster, cueWrap], { clearProps: 'all' });
+      gsap.set([poster, cueWrap, videoCanvas], { clearProps: 'all' });
       gsap.set(poster, { autoAlpha: 0 });
     },
   };

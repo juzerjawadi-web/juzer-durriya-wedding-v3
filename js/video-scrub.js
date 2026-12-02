@@ -8,7 +8,7 @@ export function initVideoScrub(canvas, frameCount = 119, pathForIndex) {
   const state = { frame: 0 };
   if (!canvas) return { state, render() {}, reset() {}, startPreload() {} };
 
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d', { alpha: true });
   canvas.width = DEFAULT_WIDTH;
   canvas.height = DEFAULT_HEIGHT;
 
@@ -38,6 +38,7 @@ export function initVideoScrub(canvas, frameCount = 119, pathForIndex) {
     const baseBest = findNearestLoaded(baseIdx);
     if (baseBest < 0 || !frames[baseBest]) return;
 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = 1;
     ctx.drawImage(frames[baseBest], 0, 0, canvas.width, canvas.height);
 

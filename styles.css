@@ -87,10 +87,11 @@ section { position: relative; }
 .screen { overflow: hidden; background: #211f19; }
 
 .reveal-stage { height: 300vh; height: 300svh; height: 300dvh; }
-.sticky { position: sticky; top: 0; overflow: hidden; background: #e8d4ae; }
+.sticky { position: sticky; top: 0; overflow: hidden; background: #1c1710; }
 
 .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.poster-img { object-fit: cover; object-position: center 18%; opacity: 0; pointer-events: none; will-change: opacity, transform; }
+#video-canvas { z-index: 2; will-change: opacity; }
+.poster-img { z-index: 1; object-fit: cover; object-position: center 18%; opacity: 0; pointer-events: none; will-change: opacity, transform; }
 
 .cue-wrap { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 
