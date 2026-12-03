@@ -139,6 +139,18 @@
     </section>
   </main>
 
+  <div class="scratch-video-modal hidden" id="scratch-video-modal" role="dialog" aria-modal="true" aria-label="Surprise video">
+    <button type="button" class="scratch-video-close" id="scratch-video-close" aria-label="Close video">&times;</button>
+    <video
+      id="scratch-video"
+      class="scratch-video-player"
+      src="assets/scratch-vid.mp4"
+      preload="auto"
+      playsinline
+      webkit-playsinline
+    ></video>
+  </div>
+
   <script src="./node_modules/lenis/dist/lenis.min.js" defer></script>
   <script type="module" src="js/animations.js"></script>
   <script src="js/gallery-bundle.js" defer></script>

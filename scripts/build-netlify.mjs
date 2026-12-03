@@ -50,7 +50,7 @@ copyFile('node_modules/lenis/dist/lenis.min.js', 'vendor/lenis/lenis.min.js');
 copyFile('node_modules/lenis/dist/lenis.css', 'vendor/lenis/lenis.css');
 
 // 4. Copy ONLY active media assets (excludes unused source MP4s & legacy cover/curtain JPGs)
-for (const asset of ['open.mp4', 'open-poster.webp', 'invite.jpg', 'invite-bg.mp4', 'portrait.jpg', 'scratch.jpg', 'memories-bg.jpg', 'details-bg.png', 'bgm.mp3']) {
+for (const asset of ['open.mp4', 'open-poster.webp', 'invite.jpg', 'invite-bg.mp4', 'portrait.jpg', 'scratch.jpg', 'scratch-vid.mp4', 'memories-bg.jpg', 'details-bg.png', 'bgm.mp3']) {
   copyFile(`assets/${asset}`, `assets/${asset}`);
 }
 copyDir('assets/frames', 'assets/frames', (name) => name.endsWith('.webp'));

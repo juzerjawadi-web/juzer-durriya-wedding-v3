@@ -8,11 +8,51 @@ export function initScratchCard(canvas, sceneApi) {
 
   let drawing = false;
   let celebrated = false;
+  let videoTriggered = false;
   let strokes = 0;
   let lastSparkAt = 0;
 
+  const videoModal = document.getElementById('scratch-video-modal');
+  const scratchVideo = document.getElementById('scratch-video');
+  const videoClose = document.getElementById('scratch-video-close');
+  let resumeBgmAfterVideo = false;
+
+  function closeScratchVideo() {
+    if (!videoModal || videoModal.classList.contains('hidden')) return;
+    if (scratchVideo) scratchVideo.pause();
+    videoModal.classList.add('hidden');
+    window.__lenis?.start();
+    const bgm = document.getElementById('bgm');
+    if (resumeBgmAfterVideo && bgm) {
+      bgm.play().catch(() => {});
+    }
+    resumeBgmAfterVideo = false;
+  }
+
+  function openScratchVideo() {
+    if (!videoModal || !scratchVideo) return;
+    const bgm = document.getElementById('bgm');
+    resumeBgmAfterVideo = Boolean(bgm && !bgm.paused);
+    if (bgm && !bgm.paused) bgm.pause();
+    window.__lenis?.stop();
+    videoModal.classList.remove('hidden');
+    scratchVideo.currentTime = 0;
+    scratchVideo.muted = false;
+    scratchVideo.play().catch(() => {
+      scratchVideo.muted = true;
+      scratchVideo.play().catch(() => {});
+    });
+  }
+
+  videoClose?.addEventListener('click', closeScratchVideo);
+  scratchVideo?.addEventListener('ended', closeScratchVideo);
+  videoModal?.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeScratchVideo();
+  });
+
   function drawFoil() {
     celebrated = false;
+    videoTriggered = false;
     strokes = 0;
     ctx.globalCompositeOperation = 'source-over';
     const grad = ctx.createLinearGradient(0, 0, 500, 420);
@@ -70,6 +110,10 @@ export function initScratchCard(canvas, sceneApi) {
   }
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (!videoTriggered) {
+      videoTriggered = true;
+      openScratchVideo();
+    }
     drawing = true;
     canvas.setPointerCapture(e.pointerId);
     rub(e);
